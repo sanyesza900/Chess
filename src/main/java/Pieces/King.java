@@ -3,6 +3,7 @@ package Pieces;
 
 import Game.Set;
 import Misctools.ColorLocal;
+import Misctools.PieceUTF;
 import Misctools.Space;
 
 import javax.naming.PartialResultException;
@@ -13,6 +14,12 @@ public class King extends Piece {
     public boolean cancastle = false;
     public King(ColorLocal color) {
         super(color);
+        if (color == ColorLocal.WHITE) {
+            utf = PieceUTF.WKING;
+        }
+        else {
+            utf = PieceUTF.BKING;
+        }
     }
 
 
@@ -91,12 +98,5 @@ public class King extends Piece {
         }
 
         return castleList;
-    }
-
-    public String getUnicode() {
-        if (this.color == ColorLocal.WHITE) {
-            return "\u2654";
-        }
-        return "\u265A";
     }
 }

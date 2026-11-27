@@ -1,6 +1,7 @@
 package Pieces;
 
 import Misctools.ColorLocal;
+import Misctools.PieceUTF;
 import Misctools.Space;
 
 import java.util.ArrayList;
@@ -9,6 +10,12 @@ import java.util.HashMap;
 public class Bishop extends Piece {
     public Bishop(ColorLocal color) {
         super(color);
+        if (color == ColorLocal.WHITE) {
+            utf = PieceUTF.WBISHOP;
+        }
+        else {
+            utf = PieceUTF.BBISHOP;
+        }
     }
 
     @Override
@@ -98,12 +105,5 @@ public class Bishop extends Piece {
         return movelist;
 
 
-    }
-
-    public String getUnicode() {
-        if (this.color == ColorLocal.WHITE) {
-            return "\u2657";
-        }
-        return "\u265D";
     }
 }

@@ -1,6 +1,7 @@
 package Pieces;
 
 import Misctools.ColorLocal;
+import Misctools.PieceUTF;
 import Misctools.Space;
 
 import java.util.ArrayList;
@@ -10,6 +11,12 @@ public class Knight extends Piece {
 
     public Knight(ColorLocal color) {
         super(color);
+        if (color == ColorLocal.WHITE) {
+            utf = PieceUTF.WKNIGHT;
+        }
+        else {
+            utf = PieceUTF.BKNIGHT;
+        }
     }
 
     @Override
@@ -59,12 +66,5 @@ public class Knight extends Piece {
 
 
         return movelist;
-    }
-
-    public String getUnicode() {
-        if (this.color == ColorLocal.WHITE) {
-            return "\u2658";
-        }
-        return "\u265E";
     }
 }

@@ -1,6 +1,7 @@
 package Pieces;
 
 import Misctools.ColorLocal;
+import Misctools.PieceUTF;
 import Misctools.Space;
 
 import java.util.ArrayList;
@@ -9,6 +10,12 @@ import java.util.HashMap;
 public class Rook extends Piece {
     public Rook(ColorLocal color) {
         super(color);
+        if (color == ColorLocal.WHITE) {
+            utf = PieceUTF.WROOK;
+        }
+        else {
+            utf = PieceUTF.BROOK;
+        }
     }
 
     @Override
@@ -86,12 +93,5 @@ public class Rook extends Piece {
         }
 
         return movelist;
-    }
-
-    public String getUnicode() {
-        if (this.color == ColorLocal.WHITE) {
-            return "\u2656";
-        }
-        return "\u265C";
     }
 }
