@@ -1,7 +1,7 @@
 package Game;
 
 import Misctools.ColorLocal;
-import Pieces.*;
+import Model.Pieces.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,5 +46,9 @@ public class Set {
         for (Piece p : Backrow) {
             p.getPos().printSpace();
         }
+    }
+
+    public ColorLocal getColor() {
+        return color;
     }
 }

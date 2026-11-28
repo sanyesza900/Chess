@@ -5,14 +5,14 @@ import Pieces.Piece;
 
 import java.util.HashMap;
 
-public class Board {
-    private HashMap<Integer, Space> board = new HashMap<>();
-    private Set white = new Set(ColorLocal.WHITE);
-    private Set black = new Set(ColorLocal.BLACK);
+public class BoardModel {
+    protected HashMap<Integer, Space> board = new HashMap<>();
+    protected Set white = new Set(ColorLocal.WHITE);
+    protected Set black = new Set(ColorLocal.BLACK);
 
     //Constructor for all new tables
     //sets the spaces and pieces on the table
-    public Board() {
+    public BoardModel() {
         int id = 1;
         ColorLocal color = ColorLocal.WHITE;
         for (int row = 8; row >= 1; row--) {
