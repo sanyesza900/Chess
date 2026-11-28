@@ -1,6 +1,5 @@
-package Game;
+package Misctools;
 
-import Misctools.ColorLocal;
 import Model.Pieces.*;
 
 import java.util.ArrayList;
