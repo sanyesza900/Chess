@@ -1,15 +1,18 @@
-import Game.*;
-import Misctools.*;
-import Pieces.*;
-
-import javax.swing.*;
-import java.util.ArrayList;
-import java.util.HashMap;
+import Controller.AddControllerToButtonAction;
+import Controller.BoardController;
+import Model.Board;
+import View.BoardView;
 
 public class Main {
     public void main() {
         //Grafika teszt
-        SwingUtilities.invokeLater(() -> new Game(100).setVisible(true));
+        Board board = new Board();
+        BoardView boardView = new BoardView();
+        boardView.CreateGraphicalBoard(board);
+
+        BoardController boardcontroller = new BoardController(board, boardView);
+        AddControllerToButtonAction addcontroll = new AddControllerToButtonAction(boardcontroller);
+        addcontroll.addAction(boardView.getGraphicalBoard());
 
         //Table test
         /*

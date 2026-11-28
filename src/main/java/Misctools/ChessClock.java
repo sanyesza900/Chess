@@ -1,6 +1,4 @@
-package Game;
-
-import Misctools.ColorLocal;
+package Misctools;
 
 public class ChessClock extends Thread {
     int whitetime;

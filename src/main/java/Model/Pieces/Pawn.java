@@ -1,7 +1,8 @@
-package Pieces;
+package Model.Pieces;
 
 import Misctools.ColorLocal;
-import Misctools.Space;
+import Misctools.PieceUTF;
+import Model.Space;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -10,6 +11,12 @@ public class Pawn extends Piece {
 
     public Pawn(ColorLocal color) {
         super(color);
+        if (color == ColorLocal.WHITE) {
+            utf = PieceUTF.WPAWN;
+        }
+        else {
+            utf = PieceUTF.BPAWN;
+        }
     }
 
 
@@ -60,12 +67,4 @@ public class Pawn extends Piece {
 
         return movelist;
     }
-
-    public String getUnicode() {
-        if (this.color == ColorLocal.WHITE) {
-            return "\u2659";
-        }
-        return "\u265F";
-    }
-
 }

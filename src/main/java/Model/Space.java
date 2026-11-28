@@ -1,4 +1,6 @@
-package Misctools;
+package Model;
+
+import Misctools.ColorLocal;
 
 //Will be used for storing coordinate
 //Basic setters and getters

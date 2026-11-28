@@ -1,8 +1,8 @@
-package Pieces;
+package Model.Pieces;
 
 import Misctools.ColorLocal;
-import Misctools.Space;
-import Pieces.Piece;
+import Misctools.PieceUTF;
+import Model.Space;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -10,6 +10,12 @@ import java.util.HashMap;
 public class Queen extends Piece {
     public Queen(ColorLocal color) {
         super(color);
+        if (color == ColorLocal.WHITE) {
+            utf = PieceUTF.WQUEEN;
+        }
+        else {
+            utf = PieceUTF.BQUEEN;
+        }
     }
 
     @Override
@@ -26,12 +32,5 @@ public class Queen extends Piece {
 
         return movelist;
 
-    }
-
-    public String getUnicode() {
-        if (this.color == ColorLocal.WHITE) {
-            return "\u2655";
-        }
-        return "\u265B";
     }
 }
