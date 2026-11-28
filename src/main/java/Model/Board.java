@@ -1,18 +1,18 @@
-package Game;
+package Model;
+import Misctools.Set;
 import Misctools.ColorLocal;
-import Misctools.Space;
-import Pieces.Piece;
+import Model.Pieces.*;
 
 import java.util.HashMap;
 
-public class BoardModel {
+public class Board {
     protected HashMap<Integer, Space> board = new HashMap<>();
     protected Set white = new Set(ColorLocal.WHITE);
     protected Set black = new Set(ColorLocal.BLACK);
 
     //Constructor for all new tables
     //sets the spaces and pieces on the table
-    public BoardModel() {
+    public Board() {
         int id = 1;
         ColorLocal color = ColorLocal.WHITE;
         for (int row = 8; row >= 1; row--) {
@@ -29,28 +29,32 @@ public class BoardModel {
                 switch(row) {
                     case 1 -> {
                         ns.setIsOccupied();
-                        ns.setOccupiedPieceColor(white.color);
+                        ns.setOccupiedPieceColor(white.getColor());
                         white.Backrow.get(order).setPos(ns);
                     }
                     case 2 -> {
                         ns.setIsOccupied();
-                        ns.setOccupiedPieceColor(white.color);
+                        ns.setOccupiedPieceColor(white.getColor());
                         white.Frontrow.get(order).setPos(ns);
                     }
                     case 7 -> {
                         ns.setIsOccupied();
-                        ns.setOccupiedPieceColor(black.color);
+                        ns.setOccupiedPieceColor(black.getColor());
                         black.Frontrow.get(order).setPos(ns);
                     }
                     case 8 -> {
                         ns.setIsOccupied();
-                        ns.setOccupiedPieceColor(black.color);
+                        ns.setOccupiedPieceColor(black.getColor());
                         black.Backrow.get(order).setPos(ns);
                     }
                 }
                 order++;
             }
         }
+    }
+
+    public Space returnSpaceById(int id) {
+        return board.get(id);
     }
 
     public Piece findPieceBySpaceId(int id) {

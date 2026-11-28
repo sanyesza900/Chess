@@ -1,9 +1,8 @@
-package Pieces;
+package Model.Pieces;
 
 import Misctools.ColorLocal;
 import Misctools.PieceUTF;
-import Misctools.Space;
-import Pieces.Piece;
+import Model.Space;
 
 import java.util.ArrayList;
 import java.util.HashMap;
