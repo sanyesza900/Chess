@@ -1,5 +1,6 @@
-package Misctools;
+package Model;
 
+import Misctools.ColorLocal;
 import Model.Pieces.*;
 
 import java.util.ArrayList;

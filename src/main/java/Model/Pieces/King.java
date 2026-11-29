@@ -1,7 +1,7 @@
 
 package Model.Pieces;
 
-import Misctools.Set;
+import Model.Set;
 import Misctools.ColorLocal;
 import Misctools.PieceUTF;
 import Model.Space;
