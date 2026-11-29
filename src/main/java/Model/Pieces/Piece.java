@@ -29,6 +29,10 @@ public abstract class Piece {
         return pos;
     }
 
+    public ColorLocal getColor() {
+        return color;
+    }
+
 
     //Declaration for all subclasses to use this method
     public abstract ArrayList<Space> canMoveTo(HashMap<Integer, Space> board);
@@ -59,6 +63,10 @@ public abstract class Piece {
 
     public boolean getHasmoved() {
         return Hasmoved;
+    }
+
+    public void setHasmovedTrue() {
+        Hasmoved = true;
     }
 
     public PieceUTF getUtf() {
