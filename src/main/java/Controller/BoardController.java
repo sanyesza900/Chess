@@ -1,6 +1,7 @@
 package Controller;
 
 import Model.Board;
+import Model.Pieces.Piece;
 import Model.Space;
 import View.BoardView;
 import View.SetSpacesToDefault;
@@ -11,6 +12,7 @@ import java.awt.event.ActionListener;
 public class BoardController implements ActionListener {
     private final Board board;
     private final BoardView graphicalboard;
+    private Piece SelectedPiece = null;
 
     public BoardController(Board b, BoardView gb) {
         board = b;
@@ -22,8 +24,17 @@ public class BoardController implements ActionListener {
         toDefault.defaultColor(board);
 
         Space space = board.returnSpaceById(Integer.parseInt(e.getActionCommand()));
-        HightLightSpaceController highlightc = new HightLightSpaceController(space, graphicalboard.getGraphicalBoard());
-        highlightc.highLight(board);
+
+        if (SelectedPiece == null && space.getIsOccupied()) {
+            HightLightSpaceController highlightc = new HightLightSpaceController(space, graphicalboard.getGraphicalBoard());
+            highlightc.highLight(board);
+            SelectedPiece = board.findPieceBySpaceId(space.getId());
+        }
+        else if (SelectedPiece != null) {
+            MoveController mvc = new MoveController(graphicalboard.getGraphicalBoard(), SelectedPiece);
+            mvc.pieceMove(space, board);
+            SelectedPiece = null;
+        }
     }
 
     public Board getBoard() {
