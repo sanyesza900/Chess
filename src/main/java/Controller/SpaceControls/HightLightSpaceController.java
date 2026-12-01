@@ -1,4 +1,4 @@
-package Controller;
+package Controller.SpaceControls;
 
 import Model.Board;
 import Model.Pieces.Piece;

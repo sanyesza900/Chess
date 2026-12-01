@@ -1,6 +1,7 @@
-package Controller;
+package Controller.SpaceControls;
 
 import Model.Board;
+import Model.Pieces.Pawn;
 import Model.Pieces.Piece;
 import Model.Space;
 import View.PieceView;

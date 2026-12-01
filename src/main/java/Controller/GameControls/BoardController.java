@@ -1,11 +1,17 @@
-package Controller;
+package Controller.GameControls;
 
+import Controller.PromotionControls.PromotionController;
+import Controller.SpaceControls.HightLightSpaceController;
+import Controller.SpaceControls.MoveController;
 import Model.Board;
+import Model.Pieces.Pawn;
 import Model.Pieces.Piece;
 import Model.Space;
 import View.BoardView;
+import View.PromotionView;
 import View.SetSpacesToDefault;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -33,6 +39,13 @@ public class BoardController implements ActionListener {
         else if (SelectedPiece != null) {
             MoveController mvc = new MoveController(graphicalboard.getGraphicalBoard(), SelectedPiece);
             mvc.pieceMove(space, board);
+            if (SelectedPiece.getClass() == Pawn.class) {
+                Pawn pawn = (Pawn) SelectedPiece;
+                if (pawn.canPromote()) {
+                    PromotionController promotioncontroller = new PromotionController(pawn, (JButton) e.getSource());
+                    promotioncontroller.promote(board, graphicalboard);
+                }
+            }
             SelectedPiece = null;
         }
     }

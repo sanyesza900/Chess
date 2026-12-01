@@ -1,4 +1,4 @@
-package Controller;
+package Controller.SpaceControls;
 
 import Misctools.ColorLocal;
 import Model.Board;
