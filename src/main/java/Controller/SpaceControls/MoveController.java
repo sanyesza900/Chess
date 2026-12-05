@@ -18,7 +18,7 @@ public class MoveController {
         piece = p;
     }
 
-    public void pieceMove(Space moveto, Board board) {
+    public boolean pieceMove(Space moveto, Board board) {
         Space s = piece.getPos();
         ArrayList<Space> movelist = piece.canMoveTo(board.getBoard());
         ArrayList<Space> attacklist = piece.attackList(movelist);
@@ -32,11 +32,15 @@ public class MoveController {
             PieceView pv = new PieceView(piece);
             pv.renderPiece(graphicalboard);
             piece.setHasmovedTrue();
+            return true;
         }
 
         else if (attacklist.contains(moveto)) {
             AttackController ac = new AttackController(attacklist, piece);
             ac.attack(moveto, graphicalboard, board);
+            return true;
         }
+
+        return false;
     }
 }
