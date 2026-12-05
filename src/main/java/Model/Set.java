@@ -1,5 +1,6 @@
-package Misctools;
+package Model;
 
+import Misctools.ColorLocal;
 import Model.Pieces.*;
 
 import java.util.ArrayList;
@@ -25,6 +26,24 @@ public class Set {
         Backrow.add(new Rook(color));
 
         this.color = color;
+    }
+
+    public void removePiece(Piece p) {
+        if (p.getClass() == Pawn.class) {
+            Frontrow.remove(p);
+        }
+        else {
+            Backrow.remove(p);
+        }
+    }
+
+    public void addPiece(Piece p) {
+        if (p.getClass() == Pawn.class) {
+            Frontrow.add(p);
+        }
+        else {
+            Backrow.add(p);
+        }
     }
 
     //Testing

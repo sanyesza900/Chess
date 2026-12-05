@@ -24,4 +24,5 @@ public enum PieceUTF {
     public String value() {
         return text;
     }
+
 }

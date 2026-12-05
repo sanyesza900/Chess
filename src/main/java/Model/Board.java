@@ -1,5 +1,4 @@
 package Model;
-import Misctools.Set;
 import Misctools.ColorLocal;
 import Model.Pieces.*;
 
@@ -87,6 +86,24 @@ public class Board {
         }
 
         return null;
+    }
+
+    public void removePieceFromSet(Piece p) {
+        if (p.getColor() == ColorLocal.WHITE) {
+            white.removePiece(p);
+        }
+        else {
+            black.removePiece(p);
+        }
+    }
+
+    public void addPieceToSet(Piece p) {
+        if (p.getColor() == ColorLocal.WHITE) {
+            white.addPiece(p);
+        }
+        else {
+            black.addPiece(p);
+        }
     }
 
     //for testing

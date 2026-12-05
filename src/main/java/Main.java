@@ -1,5 +1,5 @@
-import Controller.AddControllerToButtonAction;
-import Controller.BoardController;
+import Controller.GameControls.AddControllerToButtonAction;
+import Controller.GameControls.BoardController;
 import Model.Board;
 import View.BoardView;
 

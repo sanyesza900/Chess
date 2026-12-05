@@ -45,7 +45,7 @@ public class Space {
     }
 
     public void setIsOccupied() {
-        isoccupied = true;
+        isoccupied = !isoccupied;
     }
 
     public void setOccupiedPieceColor(ColorLocal c) {

@@ -1,6 +1,4 @@
-package Controller;
-
-import Model.Board;
+package Controller.GameControls;
 
 import javax.swing.*;
 
@@ -12,11 +10,8 @@ public class AddControllerToButtonAction {
     }
 
     public void addAction(JButton[][] graphicalboard) {
-        Board board = boardc.getBoard();
-
         for (int row = 0; row < 8; row++) {
             for (int collumn = 0; collumn < 8; collumn++) {
-                int currentId = 1 + collumn + 8 * row;
                 graphicalboard[row][collumn].addActionListener(boardc);
             }
         }

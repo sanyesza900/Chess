@@ -57,14 +57,25 @@ public class Pawn extends Piece {
 
         }
 
-        if (board.get(nid-1).getIsOccupied() && occupiedFriendly(board.get(nid - 1))) {
+        if ((nid - 1) % 8 != 0 && board.get(nid-1).getIsOccupied() && occupiedFriendly(board.get(nid - 1))) {
             movelist.add(board.get(nid-1));
         }
 
-        if (board.get(nid+1).getIsOccupied() && occupiedFriendly(board.get(nid + 1))) {
+        if ((nid +1) % 8 != 1 && board.get(nid+1).getIsOccupied() && occupiedFriendly(board.get(nid + 1))) {
             movelist.add(board.get(nid+1));
         }
 
         return movelist;
     }
+
+    public boolean canPromote() {
+        if (getColor() == ColorLocal.BLACK) {
+            return 56 <= getPos().getId() && getPos().getId() <= 64;
+        }
+        else {
+            return 1 <= getPos().getId() && getPos().getId() <= 9;
+        }
+    }
+
+
 }

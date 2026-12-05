@@ -1,8 +1,6 @@
 package View;
 
-import Controller.BoardController;
 import Misctools.ColorLocal;
-import Model.Board;
 import Model.Space;
 
 import javax.swing.*;
