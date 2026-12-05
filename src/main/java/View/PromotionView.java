@@ -1,7 +1,6 @@
 package View;
 
 import Misctools.ColorLocal;
-import Misctools.PieceUTF;
 import Model.PromotionSet;
 
 import javax.swing.*;
