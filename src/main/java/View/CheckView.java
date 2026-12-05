@@ -24,7 +24,7 @@ public class CheckView {
             graphicalboard[kingspace.getRow()][kingspace.getCollumn()].setBackground(new Color(255, 80, 80));
             for (Piece p : checkAndMate.getPiecesgivingcheck()) {
                 Space piecespace = p.getPos();
-                graphicalboard[piecespace.getRow()][piecespace.getCollumn()].setBackground(new Color(180, 105, 105));
+                graphicalboard[piecespace.getRow()][piecespace.getCollumn()].setBackground(new Color(220, 160, 40));
             }
         }
 

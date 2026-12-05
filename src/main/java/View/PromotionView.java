@@ -42,6 +42,7 @@ public class PromotionView extends JDialog {
 
         add(promotionview);
         setUndecorated(true);
+        setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
     }
 
     public JButton[] getPromotionboard()     {

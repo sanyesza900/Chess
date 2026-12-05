@@ -18,13 +18,9 @@ public class CheckController {
 
     public CheckController(Board b, ColorLocal color) {
         board = b;
-        Set currentset;
-        if (color == ColorLocal.BLACK) {
-            currentset = board.getSetBlack();
-        }
-        else {
-            currentset = board.getSetWhite();
-        }
+        Set currentset = (color == ColorLocal.BLACK)
+                ? board.getSetBlack()
+                : board.getSetWhite();
 
         currentking = new King(color);
         for (Piece p : currentset.Backrow) {
@@ -36,63 +32,22 @@ public class CheckController {
         checkAndMate = new CheckAndMate(currentking, board);
     }
 
-    public boolean checkcontroll(JButton[][] graphicalboard) {
+    public void checkcontroll(JButton[][] graphicalboard) {
         if (checkAndMate.check()) {
             CheckView checkView = new CheckView(currentking, board);
             checkView.HighLightCheck(graphicalboard, checkAndMate);
-            return true;
-        }
-        else {
-            return false;
         }
     }
 
     public boolean ifcheckedmovecancelcheck(Piece piece, Space moveTo) {
-        Space oldspace = piece.getPos();
-        Piece oldpiece;
-        if (moveTo.getIsOccupied()) {
-            oldpiece = board.findPieceBySpaceId(moveTo.getId());
-            board.removePieceFromSet(oldpiece);
-            oldspace.setIsOccupied();
-            piece.setPos(moveTo);
-            moveTo.setOccupiedPieceColor(piece.getColor());
-
-            if (checkAndMate.check()) {
-                oldspace.setIsOccupied();
-                piece.setPos(oldspace);
-                board.addPieceToSet(oldpiece);
-                moveTo.setOccupiedPieceColor(oldpiece.getColor());
-                return false;
-            }
-            else {
-                oldspace.setIsOccupied();
-                piece.setPos(oldspace);
-                board.addPieceToSet(oldpiece);
-                moveTo.setOccupiedPieceColor(oldpiece.getColor());
-                return true;
-            }
-        }
-
-        else {
-            piece.setPos(moveTo);
-            oldspace.setIsOccupied();
-            moveTo.setIsOccupied();
-
-            if (checkAndMate.check()) {
-                oldspace.setIsOccupied();
-                moveTo.setIsOccupied();
-                piece.setPos(oldspace);
-                return false;
-            } else {
-                oldspace.setIsOccupied();
-                moveTo.setIsOccupied();
-                piece.setPos(oldspace);
-                return true;
-            }
-        }
+        return checkAndMate.isMoveLegal(piece, moveTo);
     }
 
     public boolean mated() {
         return checkAndMate.mate();
+    }
+
+    public boolean stalemated() {
+        return checkAndMate.stalemate();
     }
 }

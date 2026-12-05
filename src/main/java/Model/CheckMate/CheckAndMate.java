@@ -12,7 +12,6 @@ public class CheckAndMate {
     private Board board;
     private King king;
     private ArrayList<Piece> piecesgivingcheck = new ArrayList<>();
-    private ArrayList<Space> checklineofsight = new ArrayList<>();
 
     public CheckAndMate(King k, Board b) {
         board = b;
@@ -48,52 +47,64 @@ public class CheckAndMate {
         return !piecesgivingcheck.isEmpty();
     }
 
-    public boolean checkforcheckintercept() {
-        if (!check()) {
-            return true;
-        }
-        WhereCheckComingFrom whereCheckComingFrom = new WhereCheckComingFrom(king, board);
-        Set friendlypieces;
-        ArrayList<Space> friendlymovelists = new ArrayList<>();
-        if (piecesgivingcheck.size() >= 2) {
+    public boolean isMoveLegal(Piece piece, Space moveTo) {
+        Space oldspace = piece.getPos();
+        if (oldspace == moveTo) {
             return false;
         }
 
-        for (Piece p : piecesgivingcheck) {
-            if (p.getClass() == Bishop.class) {
-                checklineofsight.addAll(whereCheckComingFrom.isbishop());
-                checklineofsight.add(p.getPos());
+        if (moveTo.getIsOccupied()) {
+            Piece oldpiece = board.findPieceBySpaceId(moveTo.getId());
+            if (oldpiece == null || oldpiece.getColor() == piece.getColor()) {
+                return false;
             }
-            else if (p.getClass() == Rook.class) {
-                checklineofsight.addAll(whereCheckComingFrom.isrook());
-                checklineofsight.add(p.getPos());
-            }
-            else if (p.getClass() == Queen.class) {
-                checklineofsight.addAll(whereCheckComingFrom.isqueen());
-                checklineofsight.add(p.getPos());
-            }
-            else if (p.getClass() == Knight.class || p.getClass() == Pawn.class) {
-                checklineofsight.add(p.getPos());
-            }
+            board.removePieceFromSet(oldpiece);
+            oldspace.setIsOccupied();
+            oldspace.setOccupiedPieceColor(null);
+            piece.setPos(moveTo);
+            moveTo.setOccupiedPieceColor(piece.getColor());
+
+            boolean inCheck = check();
+            oldspace.setIsOccupied();
+            oldspace.setOccupiedPieceColor(piece.getColor());
+            piece.setPos(oldspace);
+            board.addPieceToSet(oldpiece);
+            moveTo.setOccupiedPieceColor(oldpiece.getColor());
+            return !inCheck;
         }
 
-        if (king.getColor() == ColorLocal.BLACK) {
-            friendlypieces = board.getSetBlack();
-        }
         else {
-            friendlypieces = board.getSetWhite();
-        }
+            piece.setPos(moveTo);
+            oldspace.setIsOccupied();
+            oldspace.setOccupiedPieceColor(null);
+            moveTo.setIsOccupied();
+            moveTo.setOccupiedPieceColor(piece.getColor());
 
-        for (Piece p : friendlypieces.Backrow) {
-            friendlymovelists.addAll(p.canMoveTo(board.getBoard()));
+            boolean inCheck = check();
+            oldspace.setIsOccupied();
+            oldspace.setOccupiedPieceColor(piece.getColor());
+            moveTo.setIsOccupied();
+            moveTo.setOccupiedPieceColor(null);
+            piece.setPos(oldspace);
+            return !inCheck;
         }
-        for (Piece p : friendlypieces.Frontrow) {
-            friendlymovelists.addAll(p.canMoveTo(board.getBoard()));
-        }
+    }
 
-        for (Space s : checklineofsight) {
-            if (friendlymovelists.contains(s)) {
-                return true;
+    public boolean hasAnyLegalMove() {
+        Set friendlyPieces = (king.getColor() == ColorLocal.WHITE)
+                ? board.getSetWhite()
+                : board.getSetBlack();
+
+        ArrayList<Piece> allFriendly = new ArrayList<>();
+        allFriendly.addAll(friendlyPieces.Backrow);
+        allFriendly.addAll(friendlyPieces.Frontrow);
+
+        for (Piece p : allFriendly) {
+            ArrayList<Space> moveList = p.canMoveTo(board.getBoard());
+            for (Space s : moveList) {
+                if (isMoveLegal(p, s)) {
+                    return true;
+                }
             }
         }
 
@@ -101,19 +112,15 @@ public class CheckAndMate {
     }
 
     public boolean mate() {
-        return check() && king.checkforkingmove(board).isEmpty() && !checkforcheckintercept();
+        return check() && !hasAnyLegalMove();
+    }
+
+    public boolean stalemate() {
+        return !check() && !hasAnyLegalMove();
     }
 
     public ArrayList<Piece> getPiecesgivingcheck() {
         return piecesgivingcheck;
-    }
-
-    public ArrayList<Space> getChecklineofsight() {
-        return checklineofsight;
-    }
-
-    public King getKing() {
-        return king;
     }
 
 }
