@@ -81,6 +81,7 @@ public class BoardController implements ActionListener {
             mated = checkformateorcheck.mated();
         }
 
+        checkController.checkcontroll(graphicalboard.getGraphicalBoard());
     }
 
     public Board getBoard() {
