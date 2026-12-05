@@ -28,6 +28,24 @@ public class Set {
         this.color = color;
     }
 
+    public void removePiece(Piece p) {
+        if (p.getClass() == Pawn.class) {
+            Frontrow.remove(p);
+        }
+        else {
+            Backrow.remove(p);
+        }
+    }
+
+    public void addPiece(Piece p) {
+        if (p.getClass() == Pawn.class) {
+            Frontrow.add(p);
+        }
+        else {
+            Backrow.add(p);
+        }
+    }
+
     //Testing
     public void printSetWithSpaces() {
         System.out.println();

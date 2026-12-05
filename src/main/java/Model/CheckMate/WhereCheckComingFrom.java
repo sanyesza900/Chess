@@ -23,112 +23,112 @@ public class WhereCheckComingFrom {
 
         int id = king.getPos().getId();
         //Jobbrafel
-        for (int i = 1; i < 8; i++) {
-            int nid = id - 7 * i;
-            Space ns = board.get(nid);
-            if (nid % 8 == 1) {
-                break;
-            }
+        if (id % 8 != 0) {
+            for (int i = 1; i < 8; i++) {
+                int nid = id - 7 * i;
+                Space ns = board.get(nid);
+                if (ns == null) {
+                    break;
+                }
 
-            if (ns != null && !ns.getIsOccupied()) {
-                movelist.add(ns);
-            }
-            else if (ns != null && !king.occupiedFriendly(ns)) {
-                break;
-            }
-            else if (ns != null && king.occupiedFriendly(ns)) {
-                foundcheck = true;
-                movelist.add(ns);
-                break;
+                if (!ns.getIsOccupied()) {
+                    movelist.add(ns);
+                } else if (!king.occupiedFriendly(ns)) {
+                    break;
+                } else {
+                    foundcheck = true;
+                    movelist.add(ns);
+                    break;
+                }
+
+                if (nid % 8 == 0) {
+                    break;
+                }
             }
         }
-        if (foundcheck) {
-            return  movelist;
-        }
-        else {
-            movelist.clear();
-        }
+        if (foundcheck) { return  movelist;}
+        movelist.clear();
 
         //jobbra le
-        for (int i = 1; i < 8; i++) {
-            int nid = id + 9 * i;
-            Space ns = board.get(nid);
-            if (nid % 8 == 1) {
-                break;
-            }
+        if (id % 8 != 0) {
+            for (int i = 1; i < 8; i++) {
+                int nid = id + 9 * i;
+                Space ns = board.get(nid);
+                if (ns == null) {
+                    break;
+                }
 
-            if (ns != null && !ns.getIsOccupied()) {
-                movelist.add(ns);
-            }
-            else if (ns != null && !king.occupiedFriendly(ns)) {
-                break;
-            }
-            else if (ns != null && king.occupiedFriendly(ns)) {
-                foundcheck = true;
-                movelist.add(ns);
-                break;
+                if (!ns.getIsOccupied()) {
+                    movelist.add(ns);
+                } else if (!king.occupiedFriendly(ns)) {
+                    break;
+                } else {
+                    foundcheck = true;
+                    movelist.add(ns);
+                    break;
+                }
+
+                if (nid % 8 == 0) {
+                    break;
+                }
             }
         }
-        if (foundcheck) {
-            return  movelist;
-        }
-        else {
-            movelist.clear();
-        }
+        if (foundcheck) { return  movelist;}
+        movelist.clear();
 
         //balre le
-        for (int i = 1; i < 8; i++) {
-            int nid = id + 7 * i;
-            Space ns = board.get(nid);
-            if (nid % 8 == 0) {
-                break;
-            }
+        if (id % 8 != 1) {
+            for (int i = 1; i < 8; i++) {
+                int nid = id + 7 * i;
+                Space ns = board.get(nid);
+                if (ns == null) {
+                    break;
+                }
 
-            if (ns != null && !ns.getIsOccupied()) {
-                movelist.add(ns);
-            }
-            else if (ns != null && !king.occupiedFriendly(ns)) {
-                break;
-            }
-            else if (ns != null && king.occupiedFriendly(ns)) {
-                foundcheck = true;
-                movelist.add(ns);
-                break;
+                if (!ns.getIsOccupied()) {
+                    movelist.add(ns);
+                } else if (!king.occupiedFriendly(ns)) {
+                    break;
+                } else {
+                    foundcheck = true;
+                    movelist.add(ns);
+                    break;
+                }
+
+                if (nid % 8 == 1) {
+                    break;
+                }
             }
         }
-        if (foundcheck) {
-            return  movelist;
-        }
-        else {
-            movelist.clear();
-        }
+        if (foundcheck) { return  movelist;}
+        movelist.clear();
 
         //balra fel
-        for (int i = 1; i < 8; i++) {
-            int nid = id - 9 * i;
-            Space ns = board.get(nid);
-            if (nid % 8 == 0) {
-                break;
-            }
+        if (id % 8 != 1) {
+            for (int i = 1; i < 8; i++) {
+                int nid = id - 9 * i;
+                Space ns = board.get(nid);
+                if (ns == null) {
+                    break;
+                }
 
-            if (ns != null && !ns.getIsOccupied()) {
-                movelist.add(ns);
-            }
-            else if (ns != null && !king.occupiedFriendly(ns)) {
-                break;
-            }
-            else if (ns != null && king.occupiedFriendly(ns)) {
-                foundcheck = true;
-                movelist.add(ns);
-                break;
+                if (!ns.getIsOccupied()) {
+                    movelist.add(ns);
+                } else if (!king.occupiedFriendly(ns)) {
+                    break;
+                } else {
+                    foundcheck = true;
+                    movelist.add(ns);
+                    break;
+                }
+
+                if (nid % 8 == 1) {
+                    break;
+                }
             }
         }
-        if (foundcheck) {
-            return  movelist;
-        }
-        else {
-            movelist.clear();
-        }
+        if (foundcheck) { return  movelist;}
+        movelist.clear();
 
         return movelist;
     }
@@ -140,106 +140,98 @@ public class WhereCheckComingFrom {
         ArrayList<Space> movelist = new ArrayList<>();
         HashMap<Integer, Space> board = MainBoard.getBoard();
 
-
         for (int i = 1; i < 8; i++) {
             int fid = id - 8 * i;
             Space fs = board.get(fid);
-            if (fs != null && !fs.getIsOccupied()) {
-                movelist.add(fs);
-            }
-            else if (fs != null && !king.occupiedFriendly(fs)) {
+            if (fs == null) {
                 break;
             }
-            else if (fs != null && king.occupiedFriendly(fs)) {
+
+            if (!fs.getIsOccupied()) {
+                movelist.add(fs);
+            } else if (!king.occupiedFriendly(fs)) {
+                break;
+            } else if (king.occupiedFriendly(fs)) {
                 foundcheck = true;
                 movelist.add(fs);
                 break;
             }
         }
         if (foundcheck) {
-            return  movelist;
+            return movelist;
         }
-        else {
-            movelist.clear();
-        }
-
+        movelist.clear();
 
         for (int i = 1; i < 8; i++) {
-            int bid = id + 8 * i;
-            Space fs = board.get(bid);
-            if (fs != null && !fs.getIsOccupied()) {
+            int fid = id + 8 * i;
+            Space fs = board.get(fid);
+            if (fs == null) {
+                break;
+            }
+
+            if (!fs.getIsOccupied()) {
                 movelist.add(fs);
-            }
-            else if (fs != null && !king.occupiedFriendly(fs)) {
+            } else if (!king.occupiedFriendly(fs)) {
                 break;
-            }
-            else if (fs != null && king.occupiedFriendly(fs)) {
-                foundcheck = true;
-                movelist.add(fs);
-                break;
-            }
-        }
-
-        if (foundcheck) {
-            return  movelist;
-        }
-        else {
-            movelist.clear();
-        }
-
-        for (int i = 1; i < 8; i++) {
-            int rid = id + i;
-            Space fs = board.get(rid);
-            if (rid % 8 == 1) {
-                break;
-            }
-
-            if (fs != null && !fs.getIsOccupied()) {
-                movelist.add(fs);
-            }
-            else if (fs != null && !king.occupiedFriendly(fs)) {
-                break;
-            }
-            else if (fs != null && king.occupiedFriendly(fs)) {
-                foundcheck = true;
-                movelist.add(fs);
-                break;
-            }
-        }
-
-        if (foundcheck) {
-            return  movelist;
-        }
-        else {
-            movelist.clear();
-        }
-
-        for (int i = 1; i < 8; i++) {
-            int rid = id - i;
-            Space fs = board.get(rid);
-            if (rid % 8 == 0) {
-                break;
-            }
-
-            if (fs != null && !fs.getIsOccupied()) {
-                movelist.add(fs);
-            }
-            else if (fs != null && !king.occupiedFriendly(fs)) {
-                break;
-            }
-            else if (fs != null && king.occupiedFriendly(fs)) {
+            } else if (king.occupiedFriendly(fs)) {
                 foundcheck = true;
                 movelist.add(fs);
                 break;
             }
         }
         if (foundcheck) {
-            return  movelist;
+            return movelist;
         }
-        else {
-            movelist.clear();
-        }
+        movelist.clear();
 
+        if (id % 8 != 0) {
+            for (int i = 1; i < 8; i++) {
+                int fid = id + i;
+                Space fs = board.get(fid);
+                if (fs == null) {
+                    break;
+                }
+
+                if (!fs.getIsOccupied()) {
+                    movelist.add(fs);
+                } else if (!king.occupiedFriendly(fs)) {
+                    break;
+                } else if (king.occupiedFriendly(fs)) {
+                    foundcheck = true;
+                    movelist.add(fs);
+                    break;
+                }
+            }
+        }
+        if (foundcheck) {
+            return movelist;
+        }
+        movelist.clear();
+
+        if (id % 8 != 1) {
+            for (int i = 1; i < 8; i++) {
+                int fid = id - i;
+                Space fs = board.get(fid);
+                if (fs == null) {
+                    break;
+                }
+
+                if (!fs.getIsOccupied()) {
+                    movelist.add(fs);
+                } else if (!king.occupiedFriendly(fs)) {
+                    break;
+                } else if (king.occupiedFriendly(fs)) {
+                    foundcheck = true;
+                    movelist.add(fs);
+                    break;
+                }
+            }
+            if (foundcheck) {
+                return movelist;
+            }
+            movelist.clear();
+
+        }
         return movelist;
     }
 

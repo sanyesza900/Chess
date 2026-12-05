@@ -9,45 +9,21 @@ import Model.Space;
 import java.util.ArrayList;
 
 public class CheckAndMate {
-    private boolean isincheck;
     private Board board;
     private King king;
-    private ArrayList<Piece> piecesgivingcheck;
+    private ArrayList<Piece> piecesgivingcheck = new ArrayList<>();
+    private ArrayList<Space> checklineofsight = new ArrayList<>();
 
     public CheckAndMate(King k, Board b) {
         board = b;
         king = k;
     }
 
-    public ArrayList<Space> checkforkingmove() {
-        ArrayList<Space> kingmovelist = king.canMoveTo(board.getBoard());
-        ArrayList<Space> enemymovelists = new ArrayList<>();
-        Set enemypieces;
-
-        if (king.getColor() == ColorLocal.WHITE) {
-            enemypieces = board.getSetBlack();
-        }
-        else {
-            enemypieces = board.getSetWhite();
-        }
-
-        for (Piece p : enemypieces.Backrow) {
-            enemymovelists.addAll(p.canMoveTo(board.getBoard()));
-        }
-        for (Piece p : enemypieces.Frontrow) {
-            enemymovelists.addAll(p.canMoveTo(board.getBoard()));
-        }
-
-        for (Space s : enemymovelists) {
-            kingmovelist.remove(s);
-        }
-
-        return kingmovelist;
-    }
-
-    public void check() {
+    public boolean check() {
+        piecesgivingcheck.clear();
         ArrayList<Space> enemyattacklist = new ArrayList<>();
         Set enemypieces;
+        ArrayList<Piece> allpiece = new ArrayList<>();
 
         if (king.getColor() == ColorLocal.WHITE) {
             enemypieces = board.getSetBlack();
@@ -56,48 +32,48 @@ public class CheckAndMate {
             enemypieces = board.getSetWhite();
         }
 
-        for (Piece p : enemypieces.Backrow) {
+        allpiece.addAll(enemypieces.Backrow);
+        allpiece.addAll(enemypieces.Frontrow);
+
+        for (Piece p : allpiece) {
             enemyattacklist.addAll(p.attackList(p.canMoveTo(board.getBoard())));
             for (Space s : enemyattacklist) {
                 if (king.getPos() == s) {
-                    isincheck = true;
                     piecesgivingcheck.add(p);
                 }
             }
-        }
-        for (Piece p : enemypieces.Frontrow) {
-            for (Space s : enemyattacklist) {
-                if (king.getPos() == s) {
-                    isincheck = true;
-                    piecesgivingcheck.add(p);
-                }
-            }
+            enemyattacklist.clear();
         }
 
-        isincheck = false;
+        return !piecesgivingcheck.isEmpty();
     }
 
     public boolean checkforcheckintercept() {
-        if (!isincheck) {
+        if (!check()) {
             return true;
         }
         WhereCheckComingFrom whereCheckComingFrom = new WhereCheckComingFrom(king, board);
         Set friendlypieces;
         ArrayList<Space> friendlymovelists = new ArrayList<>();
-        ArrayList<Space> checklineofsight = new ArrayList<>();
         if (piecesgivingcheck.size() >= 2) {
             return false;
         }
 
         for (Piece p : piecesgivingcheck) {
             if (p.getClass() == Bishop.class) {
-                checklineofsight = whereCheckComingFrom.isbishop();
+                checklineofsight.addAll(whereCheckComingFrom.isbishop());
+                checklineofsight.add(p.getPos());
             }
             else if (p.getClass() == Rook.class) {
-                checklineofsight = whereCheckComingFrom.isrook();
+                checklineofsight.addAll(whereCheckComingFrom.isrook());
+                checklineofsight.add(p.getPos());
             }
             else if (p.getClass() == Queen.class) {
-                checklineofsight = whereCheckComingFrom.isqueen();
+                checklineofsight.addAll(whereCheckComingFrom.isqueen());
+                checklineofsight.add(p.getPos());
+            }
+            else if (p.getClass() == Knight.class || p.getClass() == Pawn.class) {
+                checklineofsight.add(p.getPos());
             }
         }
 
@@ -125,16 +101,19 @@ public class CheckAndMate {
     }
 
     public boolean mate() {
-        if (isincheck && checkforkingmove().isEmpty() && !checkforcheckintercept()) {
-            return true;
-        }
-
-        return false;
+        return check() && king.checkforkingmove(board).isEmpty() && !checkforcheckintercept();
     }
 
     public ArrayList<Piece> getPiecesgivingcheck() {
         return piecesgivingcheck;
     }
 
+    public ArrayList<Space> getChecklineofsight() {
+        return checklineofsight;
+    }
+
+    public King getKing() {
+        return king;
+    }
 
 }
