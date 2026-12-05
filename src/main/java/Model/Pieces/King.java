@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class King extends Piece {
-    public boolean cancastle = false;
     public King(ColorLocal color) {
         super(color);
         if (color == ColorLocal.WHITE) {
@@ -65,36 +64,44 @@ public class King extends Piece {
 
     //Checks if the King can short or long castle, if so it gives back the Space it will move to when castling
     public ArrayList<Space> castle(Set pieceset, HashMap<Integer, Space> board) {
+        ArrayList<Space> castleList = new ArrayList<>();
         if (this.Hasmoved) {
-            return new ArrayList<>();
+            return castleList;
         }
 
-        ArrayList<Space> castleList = new ArrayList<>();
-        //Jobbra
         int id = getPos().getId();
-        for (int i = 1;  i < 3; i++) {
-            if (board.get(id+i).getIsOccupied()) {
-                return new ArrayList<>();
+        // Jobbra
+        boolean shortCastle = true;
+        for (int i = 1; i < 3; i++) {
+            Space s = board.get(id + i);
+            if (s == null || s.getIsOccupied()) {
+                shortCastle = false;
+                break;
             }
         }
-        for (Piece p : pieceset.Backrow) {
-            if (p.getClass() == Rook.class && p.getPos() == board.get(id+3) && !p.Hasmoved) {
-                    castleList.add(board.get(id+2));
+        if (shortCastle) {
+            for (Piece p : pieceset.Backrow) {
+                if (p.getClass() == Rook.class && p.getPos() == board.get(id + 3) && !p.Hasmoved) {
+                    castleList.add(board.get(id + 2));
                 }
-
+            }
         }
 
         //Balra
-        for (int i = 1;  i < 4; i++) {
-            if (board.get(id-i).getIsOccupied()) {
-                return new ArrayList<>();
+        boolean longCastle = true;
+        for (int i = 1; i < 4; i++) {
+            Space s = board.get(id - i);
+            if (s == null || s.getIsOccupied()) {
+                longCastle = false;
+                break;
             }
         }
-        for (Piece p : pieceset.Backrow) {
-            if (p.getClass() == Rook.class && p.getPos() == board.get(id-4) && !p.Hasmoved) {
-                    castleList.add(board.get(id-2));
+        if (longCastle) {
+            for (Piece p : pieceset.Backrow) {
+                if (p.getClass() == Rook.class && p.getPos() == board.get(id - 4) && !p.Hasmoved) {
+                    castleList.add(board.get(id - 2));
                 }
-
+            }
         }
 
         return castleList;
