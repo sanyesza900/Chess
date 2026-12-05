@@ -43,15 +43,17 @@ public class BoardController implements ActionListener {
         Space space = board.returnSpaceById(Integer.parseInt(e.getActionCommand()));
         CheckController checkController = new CheckController(board, whoisnext);
 
-        if (SelectedPiece == null && space.getIsOccupied()) {
-            if (board.findPieceBySpaceId(space.getId()).getColor() == whoisnext) {
+        if (SelectedPiece == null) {
+            checkController.checkcontroll(graphicalboard.getGraphicalBoard());
+
+            if (space.getIsOccupied() && board.findPieceBySpaceId(space.getId()).getColor() == whoisnext) {
                 HightLightSpaceController highlightc = new HightLightSpaceController(space, graphicalboard.getGraphicalBoard());
                 highlightc.highLight(board);
                 SelectedPiece = board.findPieceBySpaceId(space.getId());
             }
         }
 
-        else if (SelectedPiece != null && SelectedPiece.getColor() == whoisnext) {
+        else if (SelectedPiece.getColor() == whoisnext) {
             if (checkController.ifcheckedmovecancelcheck(SelectedPiece, space)) {
                 MoveController mvc = new MoveController(graphicalboard.getGraphicalBoard(), SelectedPiece);
                 if (mvc.pieceMove(space, board)) {
@@ -68,41 +70,11 @@ public class BoardController implements ActionListener {
             }
 
             SelectedPiece = null;
-        }
 
-
-
-        CheckController checkformateorcheck = new CheckController(board, whoisnext);
-        checkformateorcheck.checkcontroll(graphicalboard.getGraphicalBoard());
-        mated = checkformateorcheck.mated();
-
-        /*
-        Set currentset;
-        if (whoisnext == ColorLocal.BLACK) {
-            currentset = board.getSetBlack();
+            CheckController checkformateorcheck = new CheckController(board, whoisnext);
+            checkformateorcheck.checkcontroll(graphicalboard.getGraphicalBoard());
+            mated = checkformateorcheck.mated();
         }
-        else {
-            currentset = board.getSetWhite();
-        }
-        King currentking = new King(whoisnext);
-
-        for (Piece p : currentset.Backrow) {
-            if (p.getClass() == King.class) {
-                currentking = (King) p;
-            }
-        }
-
-        CheckAndMate checkAndMate = new CheckAndMate(currentking, board);
-        checkAndMate.check();
-        if (checkAndMate.getIsincheck()) {
-            CheckView checkView = new CheckView(currentking, board);
-            checkView.HighLightCheck(graphicalboard.getGraphicalBoard(), checkAndMate);
-            checked = true;
-        }
-        else {
-            checked = false;
-        }
-        */
 
     }
 

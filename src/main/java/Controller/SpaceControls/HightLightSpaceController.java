@@ -6,6 +6,7 @@ import Model.Space;
 import View.HighLightSpace;
 
 import javax.swing.*;
+import java.util.ArrayList;
 
 public class HightLightSpaceController {
     private Space space;
@@ -19,8 +20,19 @@ public class HightLightSpaceController {
     public void highLight(Board board) {
         if (space.getIsOccupied()) {
             Piece piece = board.findPieceBySpaceId(space.getId());
+            if (piece == null) {
+                return;
+            }
+
+            ArrayList<Space> moveList = piece.canMoveTo(board.getBoard());
+            ArrayList<Space> attackList = piece.attackList(moveList);
+
+            CheckController checkController = new CheckController(board, piece.getColor());
+            moveList.removeIf(s -> !checkController.ifcheckedmovecancelcheck(piece, s));
+            attackList.removeIf(s -> !checkController.ifcheckedmovecancelcheck(piece, s));
+
             HighLightSpace highlight = new HighLightSpace(piece, board);
-            highlight.highLightMoveAndAttackSpaces(graphicalBoard);
+            highlight.highLightMoveAndAttackSpaces(graphicalBoard, moveList, attackList);
         }
     }
 }

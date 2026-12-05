@@ -100,31 +100,4 @@ public class King extends Piece {
         return castleList;
     }
 
-
-    public ArrayList<Space> checkforkingmove(Board board) {
-        ArrayList<Space> kingmovelist = canMoveTo(board.getBoard());
-        ArrayList<Space> enemymovelists = new ArrayList<>();
-        Set enemypieces;
-
-        if (getColor() == ColorLocal.WHITE) {
-            enemypieces = board.getSetBlack();
-        }
-        else {
-            enemypieces = board.getSetWhite();
-        }
-
-        for (Piece p : enemypieces.Backrow) {
-            enemymovelists.addAll(p.canMoveTo(board.getBoard()));
-        }
-        for (Piece p : enemypieces.Frontrow) {
-            enemymovelists.addAll(p.canMoveTo(board.getBoard()));
-        }
-
-        for (Space s : enemymovelists) {
-            kingmovelist.remove(s);
-        }
-
-        return kingmovelist;
-    }
-
 }

@@ -21,59 +21,11 @@
             piece = p;
         }
 
-        public void highLightMoveAndAttackSpaces(JButton[][] graphicalBoard) {
+        public void highLightMoveAndAttackSpaces(JButton[][] graphicalBoard, ArrayList<Space> moveList, ArrayList<Space> attackList) {
             Space cs = piece.getPos();
-            Set pieceset;
-
-            if (piece.getColor() == ColorLocal.WHITE) {
-                pieceset = board.getSetWhite();
-            }
-            else {
-                pieceset = board.getSetBlack();
-            }
-            King king = new King(ColorLocal.WHITE);
-            for (Piece p : pieceset.Backrow) {
-                if (p.getClass() == King.class) {
-                    king = (King) p;
-                }
-            }
-
-            ArrayList<Space> moveList;
-            ArrayList<Space> attackList;
-            CheckAndMate checkAndMate = new CheckAndMate(king, board);
-            if (piece.getClass() != King.class) {
-                moveList = piece.canMoveTo(board.getBoard());
-                attackList = piece.attackList(moveList);
-            }
-            else {
-                moveList = king.checkforkingmove(board);
-                attackList = king.attackList(moveList);
-            }
-
-            ArrayList<Space> checkedmovelist = new ArrayList<>();
-            ArrayList<Space> checkedattacklist = new ArrayList<>();
-            if (checkAndMate.check()) {
-                checkAndMate.checkforcheckintercept();
-                ArrayList<Space> cam = checkAndMate.getChecklineofsight();
-                for (Space s : moveList) {
-                    if (!cam.contains(s)) {
-                        s.printSpace();
-                        checkedmovelist.add(s);
-                    }
-                }
-                for (Space s : attackList) {
-                    if (!cam.contains(s)) {
-                        s.printSpace();
-                        checkedattacklist.add(s);
-                    }
-                }
-
-                moveList.removeAll(checkedmovelist);
-                attackList.removeAll(checkedattacklist);
-            }
 
 
-            if (!moveList.isEmpty()) {
+            if (!moveList.isEmpty() || !attackList.isEmpty()) {
                 graphicalBoard[cs.getRow()][cs.getCollumn()].setBackground(new Color(244, 241, 147));
             }
 
@@ -86,12 +38,8 @@
                 }
             }
 
-            if (attackList != null) {
-                for (Space s : attackList) {
-                    graphicalBoard[s.getRow()][s.getCollumn()].setBackground(new Color(250, 105, 105));
-                }
+            for (Space s : attackList) {
+                graphicalBoard[s.getRow()][s.getCollumn()].setBackground(new Color(250, 105, 105));
             }
         }
-
-
     }

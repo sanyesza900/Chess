@@ -70,10 +70,10 @@ public class Pawn extends Piece {
 
     public boolean canPromote() {
         if (getColor() == ColorLocal.BLACK) {
-            return 56 <= getPos().getId() && getPos().getId() <= 64;
+            return 57 <= getPos().getId() && getPos().getId() <= 64;
         }
         else {
-            return 1 <= getPos().getId() && getPos().getId() <= 9;
+            return 1 <= getPos().getId() && getPos().getId() <= 8;
         }
     }
 
