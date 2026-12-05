@@ -41,19 +41,24 @@ public class BoardController implements ActionListener {
         toDefault.defaultColor(board);
 
         Space space = board.returnSpaceById(Integer.parseInt(e.getActionCommand()));
+        Piece clickedpiece = space.getIsOccupied() ? board.findPieceBySpaceId(space.getId()) : null;
         CheckController checkController = new CheckController(board, whoisnext);
 
-        if (SelectedPiece == null) {
+        if (SelectedPiece != null && clickedpiece == SelectedPiece) {
+            SelectedPiece = null;
             checkController.checkcontroll(graphicalboard.getGraphicalBoard());
-
-            if (space.getIsOccupied() && board.findPieceBySpaceId(space.getId()).getColor() == whoisnext) {
-                HightLightSpaceController highlightc = new HightLightSpaceController(space, graphicalboard.getGraphicalBoard());
-                highlightc.highLight(board);
-                SelectedPiece = board.findPieceBySpaceId(space.getId());
-            }
+            return;
         }
 
-        else if (SelectedPiece.getColor() == whoisnext) {
+        if (clickedpiece != null && clickedpiece.getColor() == whoisnext) {
+            checkController.checkcontroll(graphicalboard.getGraphicalBoard());
+            HightLightSpaceController highlightc = new HightLightSpaceController(space, graphicalboard.getGraphicalBoard());
+            highlightc.highLight(board);
+            SelectedPiece = clickedpiece;
+            return;
+        }
+
+        if (SelectedPiece != null) {
             if (checkController.ifcheckedmovecancelcheck(SelectedPiece, space)) {
                 MoveController mvc = new MoveController(graphicalboard.getGraphicalBoard(), SelectedPiece);
                 if (mvc.pieceMove(space, board)) {
