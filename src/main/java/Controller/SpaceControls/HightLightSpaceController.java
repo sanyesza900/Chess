@@ -1,6 +1,7 @@
 package Controller.SpaceControls;
 
 import Model.Board;
+import Model.Pieces.King;
 import Model.Pieces.Piece;
 import Model.Space;
 import View.HighLightSpace;
@@ -30,6 +31,10 @@ public class HightLightSpaceController {
             CheckController checkController = new CheckController(board, piece.getColor());
             moveList.removeIf(s -> !checkController.ifcheckedmovecancelcheck(piece, s));
             attackList.removeIf(s -> !checkController.ifcheckedmovecancelcheck(piece, s));
+
+            if (piece.getClass() == King.class) {
+                moveList.addAll(checkController.getLegalCastleSpaces());
+            }
 
             HighLightSpace highlight = new HighLightSpace(piece, board);
             highlight.highLightMoveAndAttackSpaces(graphicalBoard, moveList, attackList);

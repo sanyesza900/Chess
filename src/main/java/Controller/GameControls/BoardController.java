@@ -59,17 +59,16 @@ public class BoardController implements ActionListener {
         }
 
         if (SelectedPiece != null) {
-            if (checkController.ifcheckedmovecancelcheck(SelectedPiece, space)) {
-                MoveController mvc = new MoveController(graphicalboard.getGraphicalBoard(), SelectedPiece);
-                if (mvc.pieceMove(space, board)) {
-                    whoisnext = whoisnext.opposite();
+            MoveController mvc = new MoveController(graphicalboard.getGraphicalBoard(), SelectedPiece);
 
-                    if (SelectedPiece.getClass() == Pawn.class) {
-                        Pawn pawn = (Pawn) SelectedPiece;
-                        if (pawn.canPromote()) {
-                            PromotionController promotioncontroller = new PromotionController(pawn, (JButton) e.getSource());
-                            promotioncontroller.promote(board, graphicalboard);
-                        }
+            if (mvc.pieceMove(space, board, checkController)) {
+                whoisnext = whoisnext.opposite();
+
+                if (SelectedPiece.getClass() == Pawn.class) {
+                    Pawn pawn = (Pawn) SelectedPiece;
+                    if (pawn.canPromote()) {
+                        PromotionController promotioncontroller = new PromotionController(pawn, (JButton) e.getSource());
+                        promotioncontroller.promote(board, graphicalboard);
                     }
                 }
             }
@@ -79,6 +78,8 @@ public class BoardController implements ActionListener {
             CheckController checkformateorcheck = new CheckController(board, whoisnext);
             checkformateorcheck.checkcontroll(graphicalboard.getGraphicalBoard());
             mated = checkformateorcheck.mated();
+
+            return;
         }
 
         checkController.checkcontroll(graphicalboard.getGraphicalBoard());

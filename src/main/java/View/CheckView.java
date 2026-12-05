@@ -19,13 +19,11 @@ public class CheckView {
     }
 
     public void HighLightCheck(JButton[][] graphicalboard, CheckAndMate checkAndMate) {
-        if (checkAndMate.check()) {
-            Space kingspace = king.getPos();
-            graphicalboard[kingspace.getRow()][kingspace.getCollumn()].setBackground(new Color(255, 80, 80));
-            for (Piece p : checkAndMate.getPiecesgivingcheck()) {
-                Space piecespace = p.getPos();
-                graphicalboard[piecespace.getRow()][piecespace.getCollumn()].setBackground(new Color(220, 160, 40));
-            }
+        Space kingspace = king.getPos();
+        graphicalboard[kingspace.getRow()][kingspace.getCollumn()].setBackground(new Color(255, 80, 80));
+        for (Piece p : checkAndMate.getPiecesgivingcheck()) {
+            Space piecespace = p.getPos();
+            graphicalboard[piecespace.getRow()][piecespace.getCollumn()].setBackground(new Color(220, 160, 40));
         }
 
     }

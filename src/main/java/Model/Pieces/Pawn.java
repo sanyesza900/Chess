@@ -26,43 +26,37 @@ public class Pawn extends Piece {
     @Override
     public ArrayList<Space> canMoveTo(HashMap<Integer, Space> board) {
         ArrayList<Space> movelist = new ArrayList<>();
-        int nid  = getPos().getId();
-        if (color == ColorLocal.BLACK) { nid = nid+8;}
-        else { nid = nid-8; }
+        int currentId = getPos().getId();
+        int step = (color == ColorLocal.BLACK) ? 8 : -8;
+        int nid = currentId + step;
 
-        if (!Hasmoved) {
-            if (color == ColorLocal.BLACK) {
-                for (int i = 0; i < 2; i++) {
-                    if (!board.get(nid + 8 * i).getIsOccupied()) {
-                        movelist.add(board.get(nid + 8 * i));
-                    }
-                    else break;
-                }
-            }
+        Space forwardOne = board.get(nid);
+        if (forwardOne == null) {
+            return movelist;
+        }
 
-            else {
-                for (int i = 0; i < 2; i++) {
-                    if (!board.get(nid - 8 * i).getIsOccupied()) {
-                        movelist.add(board.get(nid - 8 * i));
-                    }
-                    else break;
-                }
+        int maxSteps = Hasmoved ? 1 : 2;
+        for (int i = 0; i < maxSteps; i++) {
+            Space nextSpace = board.get(nid + step * i);
+            if (nextSpace != null && !nextSpace.getIsOccupied()) {
+                movelist.add(nextSpace);
+            } else {
+                break;
             }
         }
 
-        else {
-            if (!board.get(nid).getIsOccupied()) {
-                movelist.add(board.get(nid));
+        if (currentId % 8 != 1) {
+            Space leftAttack = board.get(nid - 1);
+            if (leftAttack != null && leftAttack.getIsOccupied() && occupiedFriendly(leftAttack)) {
+                movelist.add(leftAttack);
             }
-
         }
 
-        if ((nid - 1) % 8 != 0 && board.get(nid-1).getIsOccupied() && occupiedFriendly(board.get(nid - 1))) {
-            movelist.add(board.get(nid-1));
-        }
-
-        if ((nid +1) % 8 != 1 && board.get(nid+1).getIsOccupied() && occupiedFriendly(board.get(nid + 1))) {
-            movelist.add(board.get(nid+1));
+        if (currentId % 8 != 0) {
+            Space rightAttack = board.get(nid + 1);
+            if (rightAttack != null && rightAttack.getIsOccupied() && occupiedFriendly(rightAttack)) {
+                movelist.add(rightAttack);
+            }
         }
 
         return movelist;

@@ -10,6 +10,7 @@ import Model.Space;
 import View.CheckView;
 
 import javax.swing.*;
+import java.util.ArrayList;
 
 public class CheckController {
     private Board board;
@@ -37,6 +38,10 @@ public class CheckController {
             CheckView checkView = new CheckView(currentking, board);
             checkView.HighLightCheck(graphicalboard, checkAndMate);
         }
+    }
+
+    public ArrayList<Space> getLegalCastleSpaces() {
+        return checkAndMate.getLegalCastleSpaces();
     }
 
     public boolean ifcheckedmovecancelcheck(Piece piece, Space moveTo) {

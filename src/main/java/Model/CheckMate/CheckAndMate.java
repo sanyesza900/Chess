@@ -18,32 +18,30 @@ public class CheckAndMate {
         king = k;
     }
 
-    public boolean check() {
-        piecesgivingcheck.clear();
-        ArrayList<Space> enemyattacklist = new ArrayList<>();
-        Set enemypieces;
+    private ArrayList<Piece> findCheckingPieces() {
+        ArrayList<Piece> attackers = new ArrayList<>();
+        Set enemypieces = (king.getColor() == ColorLocal.WHITE)
+                ? board.getSetBlack()
+                : board.getSetWhite();
+
         ArrayList<Piece> allpiece = new ArrayList<>();
-
-        if (king.getColor() == ColorLocal.WHITE) {
-            enemypieces = board.getSetBlack();
-        }
-        else {
-            enemypieces = board.getSetWhite();
-        }
-
         allpiece.addAll(enemypieces.Backrow);
         allpiece.addAll(enemypieces.Frontrow);
 
         for (Piece p : allpiece) {
-            enemyattacklist.addAll(p.attackList(p.canMoveTo(board.getBoard())));
+            ArrayList<Space> enemyattacklist = p.attackList(p.canMoveTo(board.getBoard()));
             for (Space s : enemyattacklist) {
                 if (king.getPos() == s) {
-                    piecesgivingcheck.add(p);
+                    attackers.add(p);
                 }
             }
-            enemyattacklist.clear();
         }
 
+        return attackers;
+    }
+
+    public boolean check() {
+        piecesgivingcheck = findCheckingPieces();
         return !piecesgivingcheck.isEmpty();
     }
 
@@ -109,6 +107,29 @@ public class CheckAndMate {
         }
 
         return false;
+    }
+
+    public ArrayList<Space> getLegalCastleSpaces() {
+        ArrayList<Space> legalCastles = new ArrayList<>();
+        if (king.getHasmoved() || !piecesgivingcheck.isEmpty()) {
+            return legalCastles;
+        }
+
+        Set friendlySet = (king.getColor() == ColorLocal.WHITE)
+                ? board.getSetWhite()
+                : board.getSetBlack();
+
+        int kingId = king.getPos().getId();
+        for (Space target : king.castle(friendlySet, board.getBoard())) {
+            int step = (target.getId() > kingId) ? 1 : -1;
+            Space middleSpace = board.returnSpaceById(kingId + step);
+
+            if (isMoveLegal(king, middleSpace) && isMoveLegal(king, target)) {
+                legalCastles.add(target);
+            }
+        }
+
+        return legalCastles;
     }
 
     public boolean mate() {
